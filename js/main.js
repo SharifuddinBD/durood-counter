@@ -4,6 +4,7 @@ import { listenToTotal, addToTotal } from "./db.js";
 import { getCrossedGoals, isAllCompleted, MAX_TOTAL } from "./goals.js";
 import * as ui from "./ui.js";
 import { initCounter } from "./counter.js";
+import { showFloating } from "./floating.js";
 
 // The last amount added from THIS device is kept in the browser,
 // so a person can undo only their own last entry.
@@ -80,6 +81,10 @@ listenToTotal(
       if (crossed.length > 0) {
         ui.showMilestone(crossed[crossed.length - 1], total, isAllCompleted(total));
       }
+    }
+    // Anyone's add (including mine) makes the number float up on every open screen.
+    if (previousTotal !== null && total > previousTotal) {
+      showFloating(total - previousTotal);
     }
     ui.renderTotal(total);
     previousTotal = total;
