@@ -1,7 +1,7 @@
 // main.js
 // Connects goals.js, db.js, ui.js and counter.js together.
 import { listenToTotal, addToTotal } from "./db.js";
-import { getCrossedGoals, isAllCompleted } from "./goals.js";
+import { getCrossedGoals, isAllCompleted, MAX_TOTAL } from "./goals.js";
 import * as ui from "./ui.js";
 import { initCounter } from "./counter.js";
 
@@ -17,17 +17,37 @@ function getLastEntry() {
 }
 
 // Adds amount to the shared total. Returns true on success, false on failure.
+// The total can never go above MAX_TOTAL: if less is left, only the remaining part is added.
 async function handleAdd(amount) {
+  if (previousTotal === null) {
+    ui.showMessage("ডাটা লোড হচ্ছে, একটু পরে চেষ্টা করুন।", true);
+    return false;
+  }
+
+  const remaining = MAX_TOTAL - previousTotal;
+  if (remaining <= 0) {
+    ui.showMessage("আলহামদুলিল্লাহ! ১০,০০০ পূর্ণ হয়ে গেছে, আর যোগ করা যাবে না।", true);
+    return false;
+  }
+
+  const toAdd = Math.min(amount, remaining);
   ui.setBusy(true);
   try {
-    await addToTotal(amount);
-    localStorage.setItem(LAST_ENTRY_KEY, String(amount));
+    await addToTotal(toAdd);
+    localStorage.setItem(LAST_ENTRY_KEY, String(toAdd));
     ui.setUndoVisible(true);
     ui.clearInput();
-    ui.showMessage("জাযাকাল্লাহু খাইরান! " + amount.toLocaleString("bn-BD") + " যোগ হয়েছে।");
+    if (toAdd < amount) {
+      ui.showMessage(
+        "শুধু " + toAdd.toLocaleString("bn-BD") + " বাকি ছিল, তাই " +
+        toAdd.toLocaleString("bn-BD") + " যোগ হয়েছে। জাযাকাল্লাহু খাইরান!"
+      );
+    } else {
+      ui.showMessage("জাযাকাল্লাহু খাইরান! " + toAdd.toLocaleString("bn-BD") + " যোগ হয়েছে।");
+    }
     return true;
   } catch (error) {
-    ui.showMessage("যোগ করা যায়নি। আবার চেষ্টা করুন।", true);
+    ui.showMessage("যোগ করা যায়নি। মোট ১০,০০০ পূর্ণ হয়ে যেতে পারে, আবার চেষ্টা করুন।", true);
     return false;
   } finally {
     ui.setBusy(false);
@@ -50,6 +70,10 @@ async function handleUndo() {
 // 1) Live updates: runs on load and whenever anyone adds a number.
 listenToTotal(
   (total) => {
+    // First load: if 10,000 is already reached, say so.
+    if (previousTotal === null && isAllCompleted(total)) {
+      ui.showMilestone(MAX_TOTAL, total, true);
+    }
     // Show a milestone message only for changes after the page has loaded.
     if (previousTotal !== null) {
       const crossed = getCrossedGoals(previousTotal, total);

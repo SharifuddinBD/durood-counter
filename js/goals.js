@@ -4,6 +4,9 @@
 // Goals in order. The page shows the first goal that is not completed yet.
 export const GOALS = [100, 1000, 10000];
 
+// The total can never go above the last goal.
+export const MAX_TOTAL = GOALS[GOALS.length - 1];
+
 // Returns the goal that should be shown for the given total.
 // Example: 0 -> 100, 150 -> 1000, 5000 -> 10000
 export function getCurrentGoal(total) {
