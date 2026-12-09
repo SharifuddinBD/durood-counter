@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>দুরুদ শরীফ আমল</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>দুরুদ শরীফের আমল</h1>
+    <p class="subtitle">শীতের খুরুজার বন্ধে অনেক মানুষ যেন দাওয়াত ও তাবলীগে বের হয়</p>
+
+    <p class="arabic" lang="ar" dir="rtl">اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ</p>
+
+    <section class="total-box">
+      <div class="label">এখন পর্যন্ত মোট</div>
+      <div id="total" class="total">০</div>
+      <div class="goal-text">লক্ষ্য: <span id="goal">১০০</span></div>
+      <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+      <div id="percent" class="percent">০%</div>
+    </section>
+
+    <section class="tap-box">
+      <div class="label">ট্যাপ কাউন্টার</div>
+      <button id="tap-btn" class="tap-btn" type="button">
+        <span id="tap-count" class="tap-count">০</span>
+        <span class="tap-hint">প্রতি ট্যাপে ১ বার</span>
+      </button>
+      <div class="tap-actions">
+        <button id="tap-submit" class="primary" type="button">জমা দিন</button>
+        <button id="tap-reset" class="link" type="button">শূন্য করুন</button>
+      </div>
+    </section>
+
+    <section class="add-box">
+      <label for="amount">আমি পড়লাম</label>
+      <input id="amount" type="number" inputmode="numeric" min="1" placeholder="যেমন ১০০">
+      <div class="quick">
+        <button type="button" data-add="10">+১০</button>
+        <button type="button" data-add="33">+৩৩</button>
+        <button type="button" data-add="100">+১০০</button>
+      </div>
+      <button id="add-btn" class="primary" type="button">যোগ করুন</button>
+      <button id="undo-btn" class="link" type="button" hidden>আমার শেষ এন্ট্রি মুছুন</button>
+    </section>
+
+    <div id="message" class="message" hidden></div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
